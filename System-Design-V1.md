@@ -27,11 +27,21 @@
 - User Repertoire / History
 
 ## API / Interfaces
-* getUserHomePage
-* getUserRepertoire
-* getClass
-* playLesson
+* `GET /userHomePage` (userAUTH in header)
+* `GET /userRepertoire` (userAUTH in header)
+* `GET /class/{classId}`
+* `GET /playLesson/{lessonId}`
+* `PUT /saveClassStatus{classId}?fields=offset` just JSON with status changed? (automaticcaly add to repertoire) (userAUTH in header)
+* `PUT /addToRepertoire/{classId}` (userAUTH in header)
 
+## High Level Design
+```mermaid
+graph LR;
+    client((Client))-->server[Onestep Server];
+    client-- "GET /video/{videoId}" -->video["Video <br> Service"];
+    server-->DB[("DB <br>  Dynamo/MongoDB")];
+    server-->blob[("Blob Storage s3 <br> (videos, pictures, thumbnails)")];
+```
 
 
 # Unsorted Thoughts
