@@ -22,8 +22,7 @@
 
 ## Core Entities
 - User
-- Class
-- Lesson
+- Class/Lessons
 - User Repertoire / History
 
 ## API / Interfaces
@@ -82,6 +81,7 @@ graph LR;
   "tags": [String],  // Array of strings for categorization or search (e.g., tags)
   "difficulty": String,  // (e.g., beginner, intermediate, advanced)
   "status": String  // In progress, completed, archived
+  "nextLesson": Number // lesson index in the array of the next lesson to be played or the one in progress (to display on the home page)
   "lessons": [ 
      { 
        "title": String,  
@@ -89,9 +89,19 @@ graph LR;
        "duration": Number, 
        "videoUrl": String,  // URL pointing to the lesson video
        "offset": Number     // Video player offset to resume where left off.
-       "status": String    // in progress, completed
+       "status": String    // not started, in progress, completed
      }
    ]
+}
+```
+User
+```json
+{
+  "_id": ObjectId,
+  "username": String,
+  "email": String,
+  "name": String,
+  "preferences": [String] // Style preferences: display on home page as suggestions
 }
 ```
 
