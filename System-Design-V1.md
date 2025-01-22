@@ -44,10 +44,10 @@ graph LR;
 ```
 
 ### Why MongoDB
-**Flexibity**: each class, chapter, or lesson might have varying structures.
-**Nested Structure**: hierarchical data and nested structures management for your classes with chapters and lessons.
-**Querying**: deeply nested data is straightforward and efficient. MongoDB's aggregation framework allows for complex queries and transformations.
-**Querying Pattern + Serialization**: we usually want the whole object everytime, classes and user repertoire so it make sense to have it stored as a document VS in different tables where we would have to make join query most of the time. 
+* **Flexibity**: each class, chapter, or lesson might have varying structures.
+* **Nested Structure**: hierarchical data and nested structures management for your classes with chapters and lessons.
+* **Querying**: deeply nested data is straightforward and efficient. MongoDB's aggregation framework allows for complex queries and transformations.
+* **Querying Pattern + Serialization**: we usually want the whole object everytime, classes and user repertoire so it make sense to have it stored as a document VS in different tables where we would have to make join query most of the time. 
 
 ## Simple Data Model
 ```
