@@ -43,6 +43,28 @@ graph LR;
     server-->blob[("Blob Storage s3 <br> (videos, pictures, thumbnails)")];
 ```
 
+## Simple Data Model
+Class 
+{
+  id:string
+  title:string
+  lessons: list<lesson> {title:string, video:s3-link}
+} 
+
+
+Repertoire
+{
+   id:string
+   userId:string
+   class: {
+       - classId:string
+       : 
+  { 
+     title:string
+     lessons: list<lesson>
+   } 
+}
+
 
 # Unsorted Thoughts
 Teacher => extra role adds menu to administer classes
