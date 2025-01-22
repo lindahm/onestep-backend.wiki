@@ -53,18 +53,17 @@ graph LR;
 ```
 Class 
 {
-  "_id": ObjectId,  // Unique identifier for the class (MongoDB ObjectId or string)
-  "name": String,  // Name of the class
-  "description": String,  // Description of the class
+  "_id": ObjectId,  
+  "name": String,  
+  "description": String,
   "version": Number,  // Numeric version for tracking updates
   "tags": [String],  // Array of strings for categorization or search (e.g., tags)
-  "difficulty": String,  // Difficulty level of the class (e.g., beginner, intermediate, advanced)
-  "lessons": [  // Array of lessons within the chapter
-     {
-       "lessonId": String,  // Unique identifier for the lesson
-       "title": String,  // Title of the lesson
-       "description": String,  // Description of the lesson
-       "duration": Number,  // Duration of the lesson in seconds
+  "difficulty": String,  // (e.g., beginner, intermediate, advanced)
+  "lessons": [ 
+     { 
+       "title": String,  
+       "description": String,  
+       "duration": Number, 
        "videoUrl": String,  // URL pointing to the lesson video
      }
    ]
