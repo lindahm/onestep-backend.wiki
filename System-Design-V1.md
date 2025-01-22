@@ -50,8 +50,8 @@ graph LR;
 * **Querying Pattern + Serialization**: we usually want the whole object everytime, classes and user repertoire so it make sense to have it stored as a document VS in different tables where we would have to make join query most of the time. 
 
 ## Simple Data Model
-```
-Class 
+### Class
+```json
 {
   "_id": ObjectId,  
   "name": String,  
@@ -70,19 +70,26 @@ Class
 }
 ```
 
-Repertoire
+### Repertoire
+```json
 {
-   id:string
-   userId:string
-   class: {
-       - classId:string
-       : 
-  { 
-     title:string
-     lessons: list<lesson>
-   } 
-}
+  "_id": ObjectId,  
+  "name": String,  
+  "description": String,
+  "version": Number,  // Numeric version for tracking updates
+  "tags": [String],  // Array of strings for categorization or search (e.g., tags)
+  "difficulty": String,  // (e.g., beginner, intermediate, advanced)
+  "lessons": [ 
+     { 
+       "title": String,  
+       "description": String,  
+       "duration": Number, 
+       "videoUrl": String,  // URL pointing to the lesson video
 
+     }
+   ]
+}
+```
 
 # Unsorted Thoughts
 Teacher => extra role adds menu to administer classes
