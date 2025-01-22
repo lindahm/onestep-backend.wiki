@@ -73,19 +73,23 @@ graph LR;
 ### Repertoire
 ```json
 {
-  "_id": ObjectId,  
+  "_id": ObjectId,
+  "classId": ObjectId,
+  "userId": ObjectId,  
   "name": String,  
   "description": String,
   "version": Number,  // Numeric version for tracking updates
   "tags": [String],  // Array of strings for categorization or search (e.g., tags)
   "difficulty": String,  // (e.g., beginner, intermediate, advanced)
+  "status": String  // In progress, completed, archived
   "lessons": [ 
      { 
        "title": String,  
        "description": String,  
        "duration": Number, 
        "videoUrl": String,  // URL pointing to the lesson video
-
+       "offset": Number     // Video player offset to resume where left off.
+       "status": String    // in progress, completed
      }
    ]
 }
