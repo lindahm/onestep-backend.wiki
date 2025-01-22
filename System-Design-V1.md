@@ -39,18 +39,37 @@
 graph LR;
     client((Client))-->server[Onestep Server];
     client-- "GET /video/{videoId}" -->video["Video <br> Service"];
-    server-->DB[("DB <br>  Dynamo/MongoDB")];
+    server-->DB[("DB <br> MongoDB")];
     server-->blob[("Blob Storage s3 <br> (videos, pictures, thumbnails)")];
 ```
 
+### Why MongoDB
+**Flexibity**: each class, chapter, or lesson might have varying structures.
+**Nested Structure**: hierarchical data and nested structures management for your classes with chapters and lessons.
+**Querying**: deeply nested data is straightforward and efficient. MongoDB's aggregation framework allows for complex queries and transformations.
+**Querying Pattern + Serialization**: we usually want the whole object everytime, classes and user repertoire so it make sense to have it stored as a document VS in different tables where we would have to make join query most of the time. 
+
 ## Simple Data Model
+```
 Class 
 {
-  id:string
-  title:string
-  lessons: list<lesson> {title:string, video:s3-link}
-} 
-
+  "_id": ObjectId,  // Unique identifier for the class (MongoDB ObjectId or string)
+  "name": String,  // Name of the class
+  "description": String,  // Description of the class
+  "version": Number,  // Numeric version for tracking updates
+  "tags": [String],  // Array of strings for categorization or search (e.g., tags)
+  "difficulty": String,  // Difficulty level of the class (e.g., beginner, intermediate, advanced)
+  "lessons": [  // Array of lessons within the chapter
+     {
+       "lessonId": String,  // Unique identifier for the lesson
+       "title": String,  // Title of the lesson
+       "description": String,  // Description of the lesson
+       "duration": Number,  // Duration of the lesson in seconds
+       "videoUrl": String,  // URL pointing to the lesson video
+     }
+   ]
+}
+```
 
 Repertoire
 {
